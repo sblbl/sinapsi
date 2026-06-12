@@ -39,6 +39,10 @@ class Renderer:
     def topic_name(self, document: Document) -> str:
         return safe_name(document.title or prettify(document.source_title))
 
+    def source_name(self, document: Document) -> str:
+        """Name of the per-file Source hub node (the book/paper title)."""
+        return safe_name(prettify(document.source_title))
+
     def assign_concept_names(self, pieces: list[AtomicPiece]) -> list[tuple[str, AtomicPiece]]:
         """One readable Concept name per piece, unique across the whole run."""
         out: list[tuple[str, AtomicPiece]] = []
@@ -58,16 +62,22 @@ class Renderer:
     # --- Topic ---------------------------------------------------------------
 
     def render_topic(self, document: Document, entries: list[tuple[str, AtomicPiece]],
-                     *, prev_topic: str | None = None, next_topic: str | None = None) -> bool:
+                     *, prev_topic: str | None = None, next_topic: str | None = None,
+                     source_link: str | None = None) -> bool:
         path = self.config.vault.topics_dir / f"{self.topic_name(document)}.md"
         fm = {
             "type": "topic",
             "title": document.title or prettify(document.source_title),
             "source-file": document.path.name,
+            "source-title": document.source_title,   # book/paper title (recoverable from disk)
             "pages": document.page_count,
-            "graph-weight": 5.0,            # the largest, central node
+            "graph-weight": 5.0,            # large node; the Source hub above it is larger
             "created": self._today,
         }
+        # Backlink up to the per-file Source hub (skip if it would collide with
+        # this Topic's own name — in single-file mode the Topic *is* the file node).
+        if source_link and source_link != self.topic_name(document):
+            fm["source"] = wikilink(source_link)
         # Chapter spine: Topics link only to other Topics (prev/next chapter).
         spine = [t for t in (prev_topic, next_topic) if t]
         if spine:
@@ -83,6 +93,26 @@ class Renderer:
             body.append("## Figures")
             for f in figs:
                 body.append(f"- [[{self.figure_name(document, f)}]]")
+        return write_note(path, fm, "\n".join(body).strip())
+
+    # --- Source (per-file hub) ----------------------------------------------
+
+    def render_source(self, document: Document, topic_names: list[str]) -> bool:
+        """The central per-file node: the book/paper title, linking every Topic
+        of this source. Most-linked node → Obsidian's native graph sizes it as
+        the central hub, and keeps multiple ingested files clustered apart."""
+        path = self.config.vault.sources_dir / f"{self.source_name(document)}.md"
+        fm = {
+            "type": "source",
+            "title": document.source_title,
+            "source-file": document.path.name,
+            "chapters": len(topic_names),
+            "graph-weight": 8.0,           # above Topic 5.0 (the largest node)
+            "created": self._today,
+            "chapters-list": yaml_link_list(topic_names),
+        }
+        body = [f"# {document.source_title}", "", "## Chapters", ""]
+        body += [f"- [[{t}]]" for t in topic_names]
         return write_note(path, fm, "\n".join(body).strip())
 
     # --- Concept (per piece, ring) ------------------------------------------

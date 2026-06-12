@@ -61,6 +61,20 @@ cache — a dropped batch recovers for free on the next run.
 
 # Run the whole pipeline offline (no API calls, heuristic stub) to validate structure
 .venv/bin/python -m sinapsi.cli ingest --vault /path/to/vault deck.pdf --dry-run
+
+# Inspect batch jobs — list recent jobs + their states (read-only; safe to run
+# in a second terminal while a `--batch` ingest is polling)
+.venv/bin/python -m sinapsi.cli batches                 # Gemini (default)
+.venv/bin/python -m sinapsi.cli batches --backend claude --limit 20
+
+# List every ingested source in the vault
+.venv/bin/python -m sinapsi.cli sources --vault /path/to/vault
+
+# Delete all notes produced by one source — Topics, Concepts, Figures + images.
+# Definitions are shared across sources, so they are kept. Dry run by default;
+# pass --apply to actually delete. Accepts the source name, title, or PDF name.
+.venv/bin/python -m sinapsi.cli delete-source "Intro to Psychology"
+.venv/bin/python -m sinapsi.cli delete-source "Intro to Psychology" --apply
 ```
 
 Useful flags: `--no-alt-text` (skip vision figure descriptions), `--no-graph`

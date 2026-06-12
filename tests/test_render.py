@@ -50,3 +50,50 @@ def test_topic_and_ring(tmp_path):
 
     # Concept referencing a definition created the Definition hub.
     assert (cfg.vault.definitions_dir / "ATP.md").exists()
+
+
+def test_sources_dir_in_layout(tmp_path):
+    cfg = Config(vault=VaultLayout(root=tmp_path))
+    assert cfg.vault.sources_dir.name == "Sources"
+    assert cfg.vault.sources_dir in cfg.vault.all_dirs()
+
+
+def test_render_source(tmp_path):
+    cfg = Config(vault=VaultLayout(root=tmp_path))
+    for d in cfg.vault.all_dirs():
+        d.mkdir(parents=True, exist_ok=True)
+    r = Renderer(cfg, HubResolver(cfg))
+    doc = Document(source_title="Book X", source_id="bookx",
+                   path=Path("book.pdf"), title="Chapter A")
+
+    assert r.render_source(doc, ["Chapter A", "Chapter B"])
+    src = (cfg.vault.sources_dir / "Book X.md").read_text()
+    assert "type: source" in src
+    assert "graph-weight: 8.0" in src
+    assert "- [[Chapter A]]" in src and "- [[Chapter B]]" in src
+    assert "chapters-list:" in src
+    assert "chapters: 2" in src
+
+
+def test_topic_source_backlink(tmp_path):
+    cfg = Config(vault=VaultLayout(root=tmp_path))
+    for d in cfg.vault.all_dirs():
+        d.mkdir(parents=True, exist_ok=True)
+    r = Renderer(cfg, HubResolver(cfg))
+    doc = _doc()
+    entries = r.assign_concept_names(_pieces())
+
+    # Book mode: a distinct Source hub yields a backlink + recoverable source-title.
+    r.render_topic(doc, entries, source_link="Book X")
+    topic = (cfg.vault.topics_dir / "Il metabolismo cellulare.md").read_text()
+    assert "source: '[[Book X]]'" in topic
+    assert "source-title: Klein_PPT_87558_CAP03" in topic
+
+    # Collision guard: a source_link equal to the Topic's own name adds no
+    # backlink (single-file mode — the lone Topic *is* the file node).
+    (cfg.vault.topics_dir / "Il metabolismo cellulare.md").unlink()
+    r2 = Renderer(cfg, HubResolver(cfg))
+    r2.render_topic(doc, r2.assign_concept_names(_pieces()),
+                    source_link=r2.topic_name(doc))
+    topic2 = (cfg.vault.topics_dir / "Il metabolismo cellulare.md").read_text()
+    assert "\nsource: " not in topic2

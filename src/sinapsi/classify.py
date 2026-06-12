@@ -86,6 +86,16 @@ class _PieceModel(BaseModel):
         description="Domain term names this piece references (e.g. 'ATP', 'Glicolisi'). "
                     "Proper concept names, not generic words.",
     )
+    is_subject_content: bool = Field(
+        default=True,
+        description="True only for actual subject-matter knowledge. False for the "
+                    "book's ancillary/companion material — instructions for accessing "
+                    "online/digital resources, access codes, companion-website or app "
+                    "descriptions, lists of available videos/quizzes/self-assessment "
+                    "tools, instructor supplements, 'how to use this book', ordering/"
+                    "copyright/front-matter, indexes, or marketing of study aids. "
+                    "These must NOT become notes.",
+    )
 
 
 class _SectionModel(BaseModel):
@@ -169,6 +179,13 @@ _SECTION_SYSTEM = (
     "(meaningful sub-units, not one per sentence). For each piece: give a concise "
     "specific title, assign exactly one knowledge code and one cognitive process, "
     "and list the domain terms it references. Use only the codes/processes listed."
+    "\n\nIGNORE the book's ancillary/companion material: set is_subject_content="
+    "false for any piece that is about accessing online/digital resources, access "
+    "codes, companion websites or apps, libraries of videos/quizzes/self-assessment "
+    "tools, instructor supplements, 'how to use this book', front-matter, copyright, "
+    "ordering, or indexes. Only true subject knowledge becomes a note. If a whole "
+    "section is such ancillary material, mark all of its pieces is_subject_content="
+    "false."
     "\n\n" + _taxonomy_reference()
 )
 
@@ -717,6 +734,9 @@ def _to_section_classification(m: _SectionModel) -> SectionClassification:
             definitions=[d.strip() for d in p.definitions if d.strip()],
         )
         for p in m.pieces
+        # Drop the book's ancillary/companion material (digital-resource guides,
+        # quizzes/video listings, front-matter) so it never becomes a note.
+        if p.is_subject_content
     ]
     # Section-level topics kept as the union of per-piece definitions (compat).
     topics: list[str] = []

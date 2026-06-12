@@ -1,0 +1,214 @@
+{
+  "main": {
+    "id": "d507168c9617a4cb",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b5878b3520ad55e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "77b3b4eb8d6bb39f",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "18c8e229be0977a5",
+    "type": "split",
+    "children": [
+      {
+        "id": "3f58cf38d3e0c51d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "717c43ea593a4a49",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "48cc7b058fcc6d7e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "cc252466a4d1d891",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "6bc00bc21ff010b5",
+    "type": "split",
+    "children": [
+      {
+        "id": "396f0bada889f975",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d1505444921ee96d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "08e6a8eb7de32c70",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "da9ae13d6a635de7",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "f28151e71f4c4915",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "ebe2e61f1226db06",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "77b3b4eb8d6bb39f",
+  "lastOpenFiles": [
+    "Definitions/psicoterapia.md",
+    "Definitions/Preconscious memories.md",
+    "Concepts/Cues for Depth Perception.md",
+    "Topics/Chapter 5- Perception.md",
+    "Topics/Chapter 4- Sensory Processes.md",
+    "Concepts/Hearing Deficits and Sound Intensity.md",
+    "Concepts/Psychometric Measurement of Mindfulness.md",
+    "Sources/Mace Mindfulness.md",
+    "Concepts/Reconceptualizing Health- Suffering as a Bridge Between Buddhist and Western Psychology.md",
+    "Definitions/sofferenza (dukkha).md",
+    "Definitions/autonomia.md",
+    "Definitions/adattamento.md",
+    "Definitions/mente abile.md",
+    "Concepts/Critical Perspectives on Mindfulness and its Therapeutic Limits.md",
+    "Definitions/psicoanalisi.md",
+    "Definitions/non-sé.md",
+    "Definitions/stati condizionati.md",
+    "Definitions/patologia nevrotica.md",
+    "Definitions/patologia borderline.md",
+    "Concepts/Maslow's Theory of Self-Actualization and Peak Experiences.md",
+    "Definitions/cognizione 'B'.md",
+    "Definitions/cognizione 'D'.md",
+    "Definitions/esperienze di picco.md",
+    "Definitions/autorealizzazione.md",
+    "Concepts/Cloninger's Model of Health Connecting Personality and Self-Awareness.md",
+    "Definitions/autoconsapevolezza.md",
+    "attachments/fig-mace-mindfulness-p6-i1-figure.png",
+    "attachments/fig-mace-mindfulness-p4-i1-figure.png",
+    "attachments/fig-mace-mindfulness-p1-i1-figure.png",
+    "Sources",
+    "Untitled.base",
+    "Untitled"
+  ]
+}

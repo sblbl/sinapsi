@@ -21,8 +21,9 @@ from .noteio import safe_name, write_note
 def write_graph_view(config: Config) -> bool:
     """Write a default Obsidian graph view for the Topic/Concept/Definition model.
 
-    Shows Topics (magenta, central), their Concept ring (peach), and compiled
-    Definitions (lavender); empty Definitions stay hidden by default. The full
+    Shows per-file Source hubs (gold, central), their Topics (magenta), each
+    Topic's Concept ring (peach), and compiled Definitions (lavender); empty
+    Definitions stay hidden by default. The full
     link structure stays on disk — this only sets the default *view*. Written
     once; never clobbers a config the user tweaked.
     """
@@ -43,14 +44,15 @@ def write_graph_view(config: Config) -> bool:
         "collapse-filter": True,
         # Topics + their Concept ring + compiled Definitions; empty Definitions
         # and taxonomy hubs hidden from the default view.
-        "search": 'path:Topics OR path:Concepts OR (path:Definitions ["definition-level":1])',
+        "search": 'path:Sources OR path:Topics OR path:Concepts OR (path:Definitions ["definition-level":1])',
         "showTags": False,
         "showAttachments": False,
         "hideUnresolved": True,
         "showOrphans": False,
         "collapse-color-groups": True,
         "colorGroups": [
-            {"query": "path:Topics", "color": {"a": 1, "rgb": 0xE060D5}},        # magenta — topic (center)
+            {"query": "path:Sources", "color": {"a": 1, "rgb": 0xF5B301}},       # gold — source hub (center)
+            {"query": "path:Topics", "color": {"a": 1, "rgb": 0xE060D5}},        # magenta — topic
             {"query": "path:Concepts", "color": {"a": 1, "rgb": 0xF3C088}},      # peach — concept ring
             {"query": 'path:Definitions ["definition-level":1]', "color": {"a": 1, "rgb": 0xC5A8EF}},   # lavender — compiled
             {"query": 'path:Definitions ["definition-level":2]', "color": {"a": 0.3, "rgb": 0x7D7D7D}}, # faint gray — empty

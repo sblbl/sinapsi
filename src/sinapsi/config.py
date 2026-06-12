@@ -27,7 +27,8 @@ class VaultLayout:
     """Folder layout of the target Obsidian vault — the Topic/Concept/Definition
     meta-taxonomy.
 
-      Topics/       one note per file (title + ordered map of its pieces)
+      Sources/      one hub note per ingested file (book/paper title; links its Topics)
+      Topics/       one note per file *or per chapter* (title + ordered map of its pieces)
       Concepts/     one note per coarse classified piece (the ring; rich body)
       Definitions/  domain-term hubs (compiled/empty tiers) — was 'Concepts'
       Figures/      figure notes (page-region screenshots)
@@ -35,6 +36,7 @@ class VaultLayout:
       Taxonomy/     21 seeded Bloom hubs (kept; pieces reference codes as plain strings)
     """
     root: Path
+    sources: str = "Sources"
     topics: str = "Topics"
     concepts: str = "Concepts"      # per-piece notes (new meaning)
     definitions: str = "Definitions"
@@ -45,6 +47,8 @@ class VaultLayout:
     def dir(self, name: str) -> Path:
         return self.root / name
 
+    @property
+    def sources_dir(self) -> Path: return self.root / self.sources
     @property
     def topics_dir(self) -> Path: return self.root / self.topics
     @property
@@ -60,8 +64,9 @@ class VaultLayout:
 
     def all_dirs(self) -> list[Path]:
         return [
-            self.topics_dir, self.concepts_dir, self.definitions_dir,
-            self.figures_dir, self.attachments_dir, self.taxonomy_dir,
+            self.sources_dir, self.topics_dir, self.concepts_dir,
+            self.definitions_dir, self.figures_dir, self.attachments_dir,
+            self.taxonomy_dir,
         ]
 
 

@@ -1,0 +1,65 @@
+{
+  "collapse-filter": true,
+  "search": "path:Sources OR path:Topics OR path:Concepts OR (path:Definitions [\"definition-level\":1])",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "path:Sources",
+      "color": {
+        "a": 1,
+        "rgb": 16102145
+      }
+    },
+    {
+      "query": "path:Topics",
+      "color": {
+        "a": 1,
+        "rgb": 14704853
+      }
+    },
+    {
+      "query": "path:Concepts",
+      "color": {
+        "a": 1,
+        "rgb": 15974536
+      }
+    },
+    {
+      "query": "path:Definitions [\"definition-level\":1]",
+      "color": {
+        "a": 1,
+        "rgb": 12953839
+      }
+    },
+    {
+      "query": "path:Definitions [\"definition-level\":2]",
+      "color": {
+        "a": 1,
+        "rgb": 8224125
+      }
+    },
+    {
+      "query": "path:Figures",
+      "color": {
+        "a": 1,
+        "rgb": 10133670
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.1533344504473842,
+  "close": true
+}

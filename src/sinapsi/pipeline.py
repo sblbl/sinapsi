@@ -121,12 +121,14 @@ def run(pdf_path: Path | str, config: Config, classifier: Classifier,
 
     # --- Pass 2: elaborate + render each Topic (ring), spine, compile defs ---
     topic_names = [renderer.topic_name(d) for d, *_ in per]
+    source_link = renderer.source_name(docs[0])   # per-file hub (shared source_title)
     for idx, (d, sec_map, fig_map, piece_ctx, entries) in enumerate(per):
         _elaborate(piece_ctx, config, classifier, cache)
         cache.save()
         prev_t = topic_names[idx - 1] if idx > 0 else None
         next_t = topic_names[idx + 1] if idx < len(per) - 1 else None
-        if renderer.render_topic(d, entries, prev_topic=prev_t, next_topic=next_t):
+        if renderer.render_topic(d, entries, prev_topic=prev_t, next_topic=next_t,
+                                 source_link=source_link):
             report.topic_written = True
         n = len(entries)
         for i, (name, piece) in enumerate(entries):
@@ -154,6 +156,9 @@ def run(pdf_path: Path | str, config: Config, classifier: Classifier,
             renderer.render_definition(name, deftext)
         report.compiled_this_run += len(definitions)
     cache.save()
+
+    # Per-file Source hub: the central node linking every Topic of this source.
+    renderer.render_source(docs[0], topic_names)
 
     report.definitions_compiled, report.definitions_empty = _tier_definitions(config)
     return report

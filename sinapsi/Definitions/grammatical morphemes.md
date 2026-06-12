@@ -1,0 +1,10 @@
+---
+type: definition
+aliases:
+- grammatical morphemes
+definition-level: 2
+graph-weight: 0.25
+---
+<!-- sinapsi:generated:begin -->
+# grammatical morphemes
+<!-- sinapsi:generated:end -->

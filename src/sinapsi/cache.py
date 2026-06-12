@@ -41,7 +41,8 @@ def _h(*parts: object) -> str:
 
 def section_key(backend: str, model: str, text: str) -> str:
     # v2: coarse-piece classification + per-piece definitions (schema changed).
-    return "sec:" + _h(backend, model, "v2", text)
+    # v3: per-piece is_subject_content flag drops ancillary/companion material.
+    return "sec:" + _h(backend, model, "v3", text)
 
 
 def figure_key(backend: str, model: str, image_bytes: bytes,

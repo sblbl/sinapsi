@@ -103,7 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     def add_common(p):
-        p.add_argument("--vault", required=True, help="path to the Obsidian vault root")
+        p.add_argument("--vault", default="./sinapsi",
+                       help="path to the Obsidian vault root (default: ./sinapsi)")
         p.add_argument("--backend", default="gemini", choices=["gemini", "claude"],
                        help="classifier backend (gemini=GEMINI_API_KEY, claude=ANTHROPIC_API_KEY)")
         p.add_argument("--model", default=None,
@@ -138,8 +139,22 @@ def main(argv: list[str] | None = None) -> int:
     p_batch.add_argument("--backend", default="gemini", choices=["gemini", "claude"])
     p_batch.add_argument("--limit", type=int, default=10, help="max jobs to show")
 
+    p_srcs = sub.add_parser("sources", help="list every ingested source in the vault")
+    p_srcs.add_argument("--vault", default="./sinapsi",
+                        help="path to the Obsidian vault root (default: ./sinapsi)")
+
+    p_del = sub.add_parser("delete-source",
+                           help="delete all notes produced by one source (Topics, Concepts, "
+                                "Figures + images; Definitions are shared and kept)")
+    p_del.add_argument("source", help="source name, title, or PDF filename (see `sources`)")
+    p_del.add_argument("--vault", default="./sinapsi",
+                       help="path to the Obsidian vault root (default: ./sinapsi)")
+    p_del.add_argument("--apply", action="store_true",
+                       help="actually delete (default: dry run — just list what would go)")
+
     p_conn = sub.add_parser("connect", help="add semantic related: links via embeddings")
-    p_conn.add_argument("--vault", required=True)
+    p_conn.add_argument("--vault", default="./sinapsi",
+                        help="path to the Obsidian vault root (default: ./sinapsi)")
     p_conn.add_argument("--scope", default="topics,definitions",
                         help="comma list of: topics, definitions, concepts, figures")
     p_conn.add_argument("--threshold", type=float, default=0.80,
@@ -198,6 +213,36 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "batches":
         return _list_batches(args.backend, args.limit)
+
+    if args.cmd == "sources":
+        from .vaultops import list_sources
+        sources = list_sources(config)
+        if not sources:
+            print("(no sources found)")
+            return 0
+        width = max(len(s.title) for s in sources)
+        for s in sources:
+            print(f"{s.title:<{width}}  {s.chapters:>3} ch  {s.source_file}")
+        print(f"\n{len(sources)} source(s). Delete one with: "
+              f"sinapsi delete-source \"<name>\"")
+        return 0
+
+    if args.cmd == "delete-source":
+        from .vaultops import delete_source
+        try:
+            plan = delete_source(config, args.source, apply=args.apply)
+        except LookupError as e:
+            print(str(e), file=sys.stderr)
+            return 1
+        verb = "Deleted" if args.apply else "Would delete"
+        print(f"{verb} for source '{plan.source.stem}':")
+        print(f"  1 source · {len(plan.topics)} topics · {len(plan.concepts)} concepts · "
+              f"{len(plan.figures)} figures · {len(plan.attachments)} images")
+        for f in plan.all_files:
+            print(f"  - {f.relative_to(config.vault.root)}")
+        if not args.apply:
+            print("\n(dry run — pass --apply to delete)")
+        return 0
 
     if args.cmd == "connect":
         from .connect import SemanticLinker
